@@ -47,3 +47,9 @@ npm run dev                 # http://localhost:3000/login
 ## Stack
 
 Next.js 16.5 · React 19 · Better Auth 1.7 · Zod 4 · Tailwind CSS 4 · TypeScript · SQLite (better-sqlite3)
+
+## License
+
+[MIT](LICENSE) © 2026 Ahmed Sabry
+
+All dependencies are under permissive licenses (MIT / Apache-2.0). The Cairo font is served via `next/font` under the SIL Open Font License.
