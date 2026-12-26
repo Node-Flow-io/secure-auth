@@ -37,16 +37,27 @@ npm run seed                # demo@example.com / Demo-Pass-2026!
 npm run dev                 # http://localhost:3000/login
 ```
 
+## Deploy to Vercel
+
+1. **Import** the repository at [vercel.com/new](https://vercel.com/new).
+2. **Storage → Create Database → Neon (Postgres)** and connect it to the project. This sets `DATABASE_URL` automatically.
+3. **Environment variables:**
+   - `BETTER_AUTH_SECRET`: a random 32+ character string
+   - `NEXT_PUBLIC_DEMO_EMAIL` / `NEXT_PUBLIC_DEMO_PASSWORD` (optional): shows the demo account on the login page
+4. **Deploy.** The `vercel-build` script runs migrations, creates the demo account (only if missing) and builds the app.
+
+`BETTER_AUTH_URL` is optional on Vercel: it defaults to the production domain.
+
 ## Production notes
 
-- **Database:** SQLite is for local dev. Use PostgreSQL in production (Better Auth supports it directly or via Prisma/Drizzle).
+- **Database:** PostgreSQL in production (set `DATABASE_URL`), SQLite file locally when `DATABASE_URL` is empty.
 - **IP headers:** `x-forwarded-for` is trusted for rate limiting. Only deploy behind a proxy that sets it (Vercel, Nginx, Cloudflare), otherwise clients can spoof it.
 - **Lockout trade-off:** anyone can lock an account for 15 minutes by failing on purpose. Locks are time-boxed; add CAPTCHA after N failures or email-based unlock for high-value apps.
 - **Next step ideas:** CAPTCHA (Turnstile) after 3 failures, 2FA (Better Auth `twoFactor` plugin), email notification on lockout, audit log.
 
 ## Stack
 
-Next.js 16.5 · React 19 · Better Auth 1.7 · Zod 4 · Tailwind CSS 4 · TypeScript · SQLite (better-sqlite3)
+Next.js 16.5 · React 19 · Better Auth 1.7 · Zod 4 · Tailwind CSS 4 · TypeScript · PostgreSQL (pg) · SQLite for local dev
 
 ## License
 
