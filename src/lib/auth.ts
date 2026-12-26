@@ -1,13 +1,19 @@
 import "server-only";
-import Database from "better-sqlite3";
 import { betterAuth } from "better-auth";
 import { nextCookies } from "better-auth/next-js";
 import { bruteForceGuard } from "@/lib/auth/brute-force";
+import { createDatabase } from "@/lib/db";
 import { PASSWORD_MAX, PASSWORD_MIN } from "@/lib/validations/auth";
 
 export const auth = betterAuth({
-  // SQLite for local dev. Swap for PostgreSQL in production.
-  database: new Database(process.env.DATABASE_PATH ?? "auth.db"),
+  database: createDatabase(),
+
+  // On Vercel, fall back to the production domain automatically.
+  baseURL:
+    process.env.BETTER_AUTH_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : undefined),
 
   emailAndPassword: {
     enabled: true,

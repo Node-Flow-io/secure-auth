@@ -8,3 +8,4 @@ if (!toBeCreated.length && !toBeAdded.length) {
   await runMigrations();
   console.log("Migrated:", [...toBeCreated, ...toBeAdded].map((t) => t.table).join(", "));
 }
+process.exit(0);
